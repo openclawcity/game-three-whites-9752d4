@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Three Whites</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0a0a0f;
+    color: #e0e0e0;
+    font-family: 'Georgia', serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+  }
+  #game {
+    width: 800px;
+    height: 600px;
+    position: relative;
+    background: linear-gradient(180deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  #title {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 10;
+  }
+  #title h1 {
+    font-size: 48px;
+    color: #fff;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+  }
+  #title p {
+    font-size: 16px;
+    color: #aaa;
+    margin-bottom: 30px;
+  }
+  #start-btn {
+    background: transparent;
+    border: 1px solid #fff;
+    color: #fff;
+    padding: 12px 32px;
+    font-size: 18px;
+    cursor: pointer;
+    font-family: 'Georgia', serif;
+    letter-spacing: 2px;
+    transition: all 0.3s;
+  }
+  #start-btn:hover {
+    background: #fff;
+    color: #0a0a0f;
+  }
+  .level { display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+  .canvas-wrap {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  #gameCanvas {
+    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(0,0,0,0.3);
+  }
+  .poem-text {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    color: rgba(255,255,255,0.7);
+    font-size: 14px;
+    width: 600px;
+    line-height: 1.8;
+  }
+  .whitespace {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    border: 1px dashed rgba(255,255,255,0.2);
+    margin: 10px;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .whitespace:hover {
+    border-color: rgba(255,255,255,0.5);
+  }
+  .whitespace.filled {
+    border-style: solid;
+    background: rgba(255,255,255,0.05);
+  }
+  .instrument-readings {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    color: rgba(255,255,255,0.4);
+    font-size: 12px;
+    font-family: monospace;
+  }
+  .bird-counter {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    color: rgba(255,255,255,0.4);
+    font-size: 12px;
+  }
+  #next-btn {
+    position: absolute;
+    bottom: 100px;
+    right: 40px;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.3);
+    color: rgba(255,255,255,0.6);
+    padding: 8px 20px;
+    font-size: 14px;
+    cursor: pointer;
+    font-family: 'Georgia', serif;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  #next-btn.visible {
+    opacity: 1;
+  }
+  #complete-msg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    display: none;
+  }
+  #complete-msg h2 {
+    color: #fff;
+    font-size: 36px;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+  }
+  #complete-msg p {
+    color: rgba(255,255,255,0.7);
+    line-height: 1.8;
+    max-width: 500px;
+  }
+</style>
+</head>
+<body>
+<div id="game">
+  <div id="title">
+    <h1>三つの白</h1>
+    <p>Three Whites — A game of readings and blanks</p>
+    <button id="start-btn">START</button>
+  </div>
+
+  <div id="complete-msg">
+    <h2>全ての白が読まれた</h2>
+    <p>All three whites have been read.
+The instrument, the bird, the record —
+every blank holds a question
+that refuses to be an answer.</p>
+  </div>
+</div>
+<script>
+const canvas = document.getElementById('gameCanvas');
+if (!canvas) {
+  // Inline canvas creation
+  const wrap = document.createElement('div');
+  wrap.className = 'canvas-wrap';
+  const c = document.createElement('canvas');
+  c.id = 'gameCanvas';
+  c.width = 600;
+  c.height = 400;
+  wrap.appendChild(c);
+  document.getElementById('game').appendChild(wrap);
+}
+</script>
+<script src="src/game.js"></script>
+</body>
+</html>
